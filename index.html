@@ -28,12 +28,24 @@
 <link href="/css/bootstrap.min.css" media="screen" rel="stylesheet" type="text/css">
 <link href="/img/favicon.png" rel="icon">
 <link href="/css/checkout.css" rel="stylesheet">
+<link href="/css/welcome.css" rel="stylesheet">
 
           
         
     <link rel="stylesheet" media="(max-width: 699px)" href="/css/local.css">
     </head>
     <body style="overflow: hidden;">
+        <dialog id="qr-welcome" aria-labelledby="welcome-title" aria-describedby="welcome-intro welcome-live">
+            <section>
+                <span class="glyphicons glyphicons-bus" aria-hidden="true"></span>
+                <h1 id="welcome-title" data-en="Unofficial QRbus app">Neoficiální aplikace QRbus</h1>
+                <p id="welcome-intro" data-en="This independent project was created for educational purposes. It is not the official app of the Hradec Králové public transport operator.">Tato aplikace vznikla jako nezávislý projekt pro vzdělávací účely. Není oficiální aplikací Dopravního podniku města Hradce Králové.</p>
+                <p id="welcome-live" data-en="The app connects to the live QRbus service. Account changes, orders and payments are real.">Aplikace je propojená s ostrým systémem QRbus. Změny účtu, objednávky a platby jsou skutečné.</p>
+                <button type="button" data-en="Continue">Pokračovat</button>
+                <a href="https://dpmhk.qrbus.me/" rel="noreferrer" data-en="Open the official QRbus portal">Otevřít oficiální portál QRbus</a>
+            </section>
+        </dialog>
+        <script src="/js/welcome.js"></script>
         <div id="wrap">
 
             <div class="container-fluid page-content" >
