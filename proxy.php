@@ -56,7 +56,10 @@ function forward(string $uri, string $method): string
     $size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
     foreach (explode("\r\n", substr($response, 0, $size)) as $line) {
         if (preg_match('/^Set-Cookie: SSID=([^;\s]*)/i', $line, $match)) {
-            setcookie('SSID', $match[1], ['path'=>'/', 'httponly'=>true, 'samesite'=>'Lax']);
+            setcookie('SSID', $match[1], [
+                'path' => '/', 'httponly' => true, 'samesite' => 'Lax',
+                'secure' => in_array($_SERVER['HTTPS'] ?? '', ['on', '1'], true),
+            ]);
         } elseif (preg_match('/^(Content-Type|Content-Disposition|Location):/i', $line)) {
             header($line);
         }

@@ -17,15 +17,44 @@ Projekt jsem sestavil pro vzdělávací účely. Na jednom místě ukazuje, jak 
 
 Potřebujete PHP s rozšířením cURL, připojení k internetu a moderní prohlížeč. Projekt jsem otestoval na PHP 8.5 a v Chromiu. Sestavení frontendu ani vlastní databáze nejsou potřeba.
 
-**Windows** — v kořeni projektu spusťte [start.cmd](start.cmd). Skript zkontroluje, zda je port 8766 volný, a spustí místní server.
+### Lokální spuštění
 
-**Ruční spuštění** — v terminálu otevřete kořen projektu a spusťte následující příkaz.
+Ve Windows spusťte [start.cmd](start.cmd) v kořeni projektu. Při prvním spuštění vytvoří lokální `config.php` podle [config.php.example](config.php.example). Existující nastavení zachová. Pokud je port 8766 obsazený, druhý server nespustí.
+
+Při ručním spuštění nejprve vytvořte konfiguraci. Tento krok stačí udělat jednou.
+
+```sh
+# Linux a macOS
+test -f config.php || cp config.php.example config.php
+```
+
+```powershell
+# Windows PowerShell
+if (!(Test-Path config.php)) { Copy-Item config.php.example config.php }
+```
+
+Potom v kořeni projektu spusťte server.
 
 ```sh
 php -d enable_post_data_reading=0 -d display_errors=0 -S 127.0.0.1:8766 server.php
 ```
 
-Otevřete [mapu](http://127.0.0.1:8766/) nebo [přihlášení](http://127.0.0.1:8766/account/login). Použijte přesně adresu `127.0.0.1`, protože server kontroluje původ požadavků. Samostatné otevření `index.html` nespustí PHP proxy. Server ukončíte pomocí **Ctrl+C**.
+Otevřete [mapu](http://127.0.0.1:8766/) nebo [přihlášení](http://127.0.0.1:8766/account/login). Použijte adresu `127.0.0.1`. Samostatné otevření `index.html` nespustí PHP proxy. Server ukončíte pomocí **Ctrl+C**.
+
+### Nastavení prostředí
+
+V každé instalaci upravujte pouze `config.php` v kořeni projektu. Git tento soubor ignoruje. V repozitáři je pouze [vzor](config.php.example). Do pole `host` patří název hostitele bez protokolu, portu a cesty.
+
+| `environment` | `host` | Přístup |
+| --- | --- | --- |
+| `local` | `127.0.0.1` | HTTP pouze z místního počítače. Port určuje webový server. |
+| `production` | Vlastní doména | HTTPS na výchozím portu 443. Server kontroluje doménu a původ požadavku. |
+
+**Obě prostředí komunikují s ostrým QRbus.** Volba prostředí nastavuje přístup k webu a zabezpečení cookies. Nepřepíná platební bránu do testovacího režimu.
+
+Pro místní Nginx je k dispozici [nginx.config.example](nginx.config.example). Při nasazení na vlastní doméně použijte platný certifikát, přesměrování HTTP na HTTPS a omezení přístupu pro oprávněné uživatele. Nginx musí předat PHP-FPM informaci o HTTPS (`fastcgi_param HTTPS $https if_not_empty;`). Aplikační požadavky směrujte do `server.php`. Zabraňte přímému stahování konfiguračních souborů i jejich záloh.
+
+Při chybě **500** zkontrolujte přítomnost, čitelnost a syntaxi `config.php` příkazem `php -l config.php`. Při chybě **403** porovnejte adresu v prohlížeči s nastavením prostředí, domény a HTTPS.
 
 ## Jízdní řády
 
@@ -118,6 +147,6 @@ Jde o nezávislý projekt. Dopravní podnik ani provozovatel QRbus jej nevydáv�
 
 ## English summary
 
-An unofficial 1:1 rebuild of the QRbus desktop portal for Hradec Králové’s public transport operator. I built it for educational purposes to explore live transit maps, timetables, passenger accounts and ticket purchases. Run `start.cmd` on Windows or use the PHP command [above](#spuštění), then open the [local map](http://127.0.0.1:8766/).
+An unofficial 1:1 rebuild of the QRbus desktop portal for Hradec Králové’s public transport operator. I built it for educational purposes to explore live transit maps, timetables, passenger accounts and ticket purchases. Run `start.cmd` on Windows, or copy `config.php.example` to `config.php` and use the PHP command [above](#spuštění), then open the [local map](http://127.0.0.1:8766/).
 
 The PHP proxy connects to the **live QRbus service**. The screenshots use a fictional passenger and a simulated checkout. During normal use, account changes and orders are real. Card payments open in a separate window. The gateway returns to the official portal. Choosing **Paid** in the local tab clears the local cart and displays a check mark. Only QRbus can confirm receipt of payment. Check your account before retrying an uncertain transaction.

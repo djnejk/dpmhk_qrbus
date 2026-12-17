@@ -7,14 +7,37 @@ function stopRequest(int $code): never {
     exit;
 }
 
-$host = '127.0.0.1:' . $_SERVER['SERVER_PORT'];
-if (($_SERVER['HTTP_HOST'] ?? '') !== $host ||
-    ($_SERVER['HTTP_ORIGIN'] ?? "http://$host") !== "http://$host" ||
-    !in_array($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'none', ['same-origin','none'], true)) stopRequest(403);
-
 header('Cache-Control: no-store');
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
+
+$configFile = __DIR__ . '/config.php';
+if (!is_readable($configFile)) {
+    error_log('QRbus: copy config.php.example to config.php and configure the site.');
+    stopRequest(500);
+}
+$config = require $configFile;
+$host = $config['host'] ?? null;
+$environment = $config['environment'] ?? null;
+$https = in_array($_SERVER['HTTPS'] ?? '', ['on', '1'], true);
+
+if ($environment === 'local' && $host === '127.0.0.1') {
+    if ($https || !in_array($_SERVER['REMOTE_ADDR'] ?? '', ['127.0.0.1', '::1'], true)) stopRequest(403);
+    if ($_SERVER['SERVER_PORT'] != 80) $host .= ':' . $_SERVER['SERVER_PORT'];
+    $origin = 'http://' . $host;
+} elseif ($environment === 'production' && is_string($host) &&
+          filter_var($host, FILTER_VALIDATE_DOMAIN, FILTER_FLAG_HOSTNAME)) {
+    if (!$https) stopRequest(403);
+    $origin = 'https://' . $host;
+} else {
+    error_log('QRbus: invalid environment or host in config.php.');
+    stopRequest(500);
+}
+
+if (($_SERVER['HTTP_HOST'] ?? '') !== $host ||
+    ($_SERVER['HTTP_ORIGIN'] ?? $origin) !== $origin ||
+    !in_array($_SERVER['HTTP_SEC_FETCH_SITE'] ?? 'none', ['same-origin','none'], true)) stopRequest(403);
+
 $uri = $_SERVER['REQUEST_URI'];
 $path = explode('?', $uri, 2)[0];
 $method = $_SERVER['REQUEST_METHOD'];
@@ -39,7 +62,7 @@ if (preg_match('~^/(?:index\.html|buy|finalize|account(?:/[a-zA-Z0-9_/-]+)?)?$~D
         parse_str(file_get_contents('php://input'), $fields);
         forward('/', 'POST');
         $language = ($fields['languageid'] ?? '') === '3' ? 'en' : 'cs';
-        setcookie('qr_language', $language, ['path'=>'/', 'samesite'=>'Lax']);
+        setcookie('qr_language', $language, ['path'=>'/', 'secure'=>$https, 'samesite'=>'Lax']);
     }
     elseif ($method !== 'GET') stopRequest(405);
     elseif (!isset($_COOKIE['SSID'])) forward('/accountapi/getUId', 'GET');

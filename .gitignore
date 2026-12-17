@@ -1,4 +1,8 @@
 # Private captures and development artifacts
+/config.php
+/config.php.*
+!/config.php.example
+/config.php~
 /resource saver/
 /dpmhk_qrbus_tests/
 /preview/
