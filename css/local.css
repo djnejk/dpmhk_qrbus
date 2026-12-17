@@ -1,0 +1,5 @@
+@media (max-width: 699px) {
+    #sidebar { width: 100%; }
+    #account-sidebar #cookies-window { max-width: calc(100vw - 20px); }
+    #cookies-window .cookies__buttons { flex-wrap: wrap; }
+}

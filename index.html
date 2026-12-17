@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+        <meta http-equiv="ScreenOrientation" content="autoRotate:disabled">
+        <meta name="HandheldFriendly" content="true" />
+                
+        <title>DPmHK e-shop</title>
+        <script src="/js/jquery-2.2.4.min.js"></script>
+        <script src="/js/jquery-ui.min.js"></script>     
+        <script type="text/javascript" src="/js/bootstrap.min.js"></script>
+        <script type="text/javascript" src="/shared/map/js/waitMe.min.js"></script>
+        <script type="text/javascript" src="/shared/js/wertyz.js"></script>   
+
+        <link rel="stylesheet" href="/css/fonts.css">
+
+        <link href="/shared/svg/css/route-diagram.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/shared/map/css/waitMe.min.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/shared/map/css/ol.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/shared/map/css/ol-custom.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/shared/map/css/ol3-popup-custom.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/shared/map/css/ol3-popup.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/shared/map/css/context-menu.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/css/jquery-ui.min.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/css/index/main.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/css/glyphicons.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/css/bootstrap.min.css" media="screen" rel="stylesheet" type="text/css">
+<link href="/img/favicon.png" rel="icon">
+
+          
+        
+    <link rel="stylesheet" media="(max-width: 699px)" href="/css/local.css">
+    </head>
+    <body style="overflow: hidden;">
+        <div id="wrap">
+
+            <div class="container-fluid page-content" >
+                <div class="row">
+                    <div id="new-content" class="col-lg-12">
+    <div id="content" class="row" style="margin-top: 0px;">
+        
+  
+  
+
+
+
+<div id="map" class="map">
+</div>
+
+<!-- Pridal Michal Trnka 30.01.2023 -->
+<div id="account-sidebar"></div>
+<!---->
+
+
+<div id="sidebar" class="sidebar sidebar--empty">
+    <div class="sidebar__header" id="sidebarHeader" style="top: -80px; z-index: 0;">  
+    </div>
+    <!--
+    <div class="sidebar__header" id="sidebarHeader">       
+        
+        <ul class="list list-header list-header__search-type">
+            <li class="list-header__item" title="Linky">
+                <button class="list-header__item-button" data-search-type="1">
+                 <div class="list-header__item-icon list-header__item-icon--line"></div>
+                </button>
+            </li>
+            <li class="list-header__item" title="Zastávky">
+                <button class="list-header__item-button" data-search-type="2">
+                    <div class="list-header__item-icon list-header__item-icon--stop"></div>
+                </button>
+            </li>
+        </ul>
+        <ul class="list list-header list-header__transport-type">
+            <li class="list-header__item" title="Autobusová doprava
+">
+                <button class="list-header__item-button" data-transport-type="1">
+                    <div class="list-header__item-icon list-header__item-icon--bus"></div>
+                </button>
+            </li>
+             <li class="list-header__item" title="Trolejbusová doprava">
+                <button class="list-header__item-button" data-transport-type="4">
+                    <div class="list-header__item-icon list-header__item-icon--trolleybus"></div>
+                </button>
+            </li>
+            <li class="list-header__item" title="Tramvajová doprava">
+                <button class="list-header__item-button" data-transport-type="2">
+                    <div class="list-header__item-icon list-header__item-icon--tram"></div>
+                </button>
+            </li>            
+        </ul> 
+
+        <div class="language-bar">
+            <form action="/" method="post">     
+                <input type="hidden" name="languageid">
+                <span data-languageid="5" 
+                      class="language-bar__item language-bar__item--active">
+                    cz                </span>
+                <hr class="language-bar__item language-bar__item-delimiter"/>            
+                <span data-languageid="3" 
+                      class="language-bar__item ">
+                    gb                </span>             
+                <script>
+                    $("span.language-bar__item").click(function()
+                    {
+                        const languageId = $(this).attr("data-languageid");
+                        $(this).closest("form").find("input[name=languageid]").attr("value", languageId);
+                        $(this).closest("form").submit();                                 
+                    });
+                </script>
+            </form>
+        </div>
+    </div>
+                -->
+    <div class="sidebar__content">
+        <div class="sidebar__planner" style="display: none;">
+            <div class="search-bar">
+                <div class="search-type">
+                    <span class="glyphicons glyphicons-map-marker"></span>
+                </div>
+                <input class="search" type="text" placeholder="Start:">
+                <input class="search" type="text" placeholder="Stop:">
+            </div>
+            <div class="search-popup">
+                <hr />
+                <ul class="list list-suggestions">
+                </ul>
+            </div>
+        </div>
+        <div class="sidebar__timeschedules">
+            <div class="search-bar-background"></div>
+            <div class="search-bar">
+                <div class="search-bar__type">
+                    <span class="search-bar__icon glyphicons glyphicons-menu-hamburger"></span>
+                </div>
+                <input class="search-bar__input" type="text" placeholder="Hledat ve všech jízdních řádech" autocomplete="off" spellcheck="false">
+                <span class="search-bar__magnify glyphicons glyphicons-search"></span>
+                <span class="search-bar__clear glyphicons glyphicons-remove"></span>
+            </div>
+            <div class="search-popup">
+                <hr />
+                <ul class="list list-suggestions">
+                </ul>
+            </div>
+            <div class="search-result search-result--main">
+            </div>
+            <div class="search-result search-result--detail">
+            </div>
+        </div>
+    </div>
+    <div class="stop-popup">
+        <div class="stop-popup__content">
+        </div>
+        <div class="stop-popup__header">
+        </div>
+    </div>
+</div>
+
+<input type="hidden" value="1" id="actual-selected-view">
+
+<div id="map-screenshot-modal" class="modal">
+    <div id="map-screenshot-modal-content" class="modal-content" style="width: 320px; height: 240px; padding: 0px;">
+        <div id="map-screenshot-modal-body" class="modal-body" style="width: 320px; height: 240px; padding: 0px;">
+        </div>
+    </div>
+</div>
+
+
+<script src="/shared/map/js/ol_6.4.js"></script>
+<script src="/shared/map/js/ol-ext.min.js"></script>
+<script src="/shared/map/js/ol3-popup.js"></script>
+<script src="/shared/svg/js/d3.min.js"></script>
+
+<script src="/js/ol-layerswitcher.js"></script>
+<link rel="stylesheet" href="/css/ol-layerswitcher.css" />
+
+
+<script src="/shared/svg/js/route-diagram.js?version=1"></script>
+<script src="/shared/map/js/wertyz.map.js?version=1"></script>
+<script src="/js/index/pis.js?version=1"></script>
+<script src="/js/index/main.js?version=1"></script>
+
+
+
+<script>
+/* #Pridal Michal Trnka 30.01.2023 */
+wertyz.applicationSettings.baseSettings.setBasePath('');
+/**/
+</script>
+
+<script type="text/javascript">
+
+    pis.settings.map.contentUrl = "/img/map";
+    pis.settings.printStyleUrl = "/css/index/print.css?version=1";
+    pis.settings.skin = "default";
+    pis.settings.themeColor = "#EE0000";
+    pis.settings.fitPlatformId = "8434";
+    pis.settings.vehiclesOnStart = false;
+    pis.settings.virtualization = true;
+    pis.settings.showInvoice = true;
+    pis.settings.account = true;
+    pis.settings.timeschedules = true;
+    pis.settings.anonymousSale = false;
+    pis.settings.parking = false;
+    pis.settings.showHintOnStart = false;
+    pis.settings.mapBboxCoordinates = ["15.681953","50.151386","15.967770","50.248851"];
+    pis.settings.mapVehicleLineToLineNumberText = false;
+
+    let localization = '{"pis.sidebar.search-in-all-timetables":"Hledat ve v\u0161ech j\u00edzdn\u00edch \u0159\u00e1dech","pis.sidebar.search-in-lines":"Hledat v link\u00e1ch","pis.sidebar.search-in-stops":"Hledat v zast\u00e1vk\u00e1ch","pis.sidebar.all-timetables":"V\u0161echny j\u00edzdn\u00ed \u0159\u00e1dy","pis.sidebar.lines":"Linky","pis.sidebar.stops":"Zast\u00e1vky","pis.sidebar.all-lines":"V\u0161echny linky","pis.sidebar.bus-transport":"Autobusov\u00e1 doprava\n","pis.sidebar.tram-transport":"Tramvajov\u00e1 doprava","pis.sidebar.stops-on-line":"Zast\u00e1vky na lince","pis.sidebar.change-direction":"Zm\u011bnit sm\u011br","pis.map.line":"Linka","pis.map.heading":"Sm\u011br","pis.map.arrival":"P\u0159\u00edjezd","pis.map.no-data":"\u017d\u00e1dn\u00e9 data","pis.sidebar.trolleybus-transport":"Trolejbusov\u00e1 doprava","pis.map.arrival-at":"P\u0159\u00edjezd na","pis.map.no-delay":"\u017d\u00e1dn\u00e9 zpo\u017ed\u011bn\u00ed","pis.map.delay":"Zpo\u017ed\u011bn\u00ed","pis.map.minutes":"Min.","pis.map.in":"za","pis.map.in-advance":"V p\u0159edstihu","pis.map.departure":"Odjezdy","pis.map.no-departures":"\u017d\u00e1dn\u00e9 odjezdy","pis.map.platform-abbr":"N\u00e1st.","pis.map.all-platforms":"V\u0161echny n\u00e1stupi\u0161t\u011b","pis.account.Items":"Polo\u017eky","pis.account.Card":"Karta","pis.account.Ticket":"J\u00edzdenka","pis.account.Price":"Cena","pis.account.AddTicket":"P\u0159idat j\u00edzdenku","pis.account.AddFunds":"Nav\u00fd\u0161it kredit","pis.account.Pay":"Zaplatit","pis.account.TotalPrice":"Celkov\u00e1 cena","pis.account.User":"U\u017eivatel","pis.account.Cart":"Ko\u0161\u00edk","pis.account.login":"P\u0159ihla\u0161ovac\u00ed jm\u00e9no","pis.account.password":"Heslo","pis.account.ForgotYourPassword":"Zapomenut\u00e9 heslo","pis.account.Resend":"P\u0159eposlat","pis.account.BadRequest":"Nespr\u00e1vn\u00e9 vstupn\u00ed parametry","pis.account.LoginDoesNotExists":"P\u0159ihla\u0161ovac\u00ed jm\u00e9no neexistuje","pis.account.WrongPassword":"Nespr\u00e1vn\u00e9 heslo","pis.account.AccountIsNotActive":"\u00da\u010det nen\u00ed aktivn\u00ed","pis.account.LoginError":"Chyba p\u0159i p\u0159ihl\u00e1\u0161en\u00ed","pis.account.UnknownError":"Nezn\u00e1m\u00e1 chyba","pis.account.Error":"Chyba","pis.account.ConfirmationEmailCouldNotBeSent":"Potvrzovac\u00ed mail nemohl b\u00fdt odesl\u00e1n","pis.account.AConfirmationEmailHasBeenSent":"Potvrzovac\u00ed mail byl odesl\u00e1n","pis.account.Success":"V\u00fdborn\u011b","pis.account.header.LOGIN":"P\u0158IHL\u00c1\u0160EN\u00cd","pis.account.email":"email","pis.account.Next":"D\u00e1le","pis.account.ThereIsALoginNameForTheEmailAddress":"Pro zadanou emailovou adresu ji\u017e existuje p\u0159ihla\u0161ovac\u00ed jm\u00e9no","pis.account.repeatPassword":"zopakovat heslo","pis.account.SignUp":"Registrovat","pis.account.UnknownMail":"Nezn\u00e1m\u00fd email","pis.account.LoginExists":"P\u0159ihla\u0161ovac\u00ed jm\u00e9no ji\u017e existuje","pis.account.RegistrationError":"Chyba p\u0159i registraci","pis.account.TheRegistrationHasBeenDone":"Registrace byla dokon\u010dena","pis.account.firstName":"Jm\u00e9no","pis.account.lastName":"P\u0159\u00edjmen\u00ed","pis.account.address":"Adresa","pis.account.postcode":"PS\u010c","pis.account.country":"Zem\u011b","pis.account.city":"M\u011bsto","pis.account.MailExists":"Emailova adresa ji\u017e existuje","pis.account.Select":"Vybrat","pis.account.Confirm":"Potvrdit","pis.account.Delete":"Zm\u011bnit","pis.account.header.REGISTRATION":"REGISTRACE","pis.account.PayWithCredit":"Zaplatit kreditem","pis.account.AddToCart":"Vlo\u017eit do ko\u0161\u00edku","pis.account.NoFundsOnTheCard":"Nedostate\u010dn\u00e9 prost\u0159edky na kart\u011b","pis.account.TheTicketHasBeenBought":"J\u00edzdenka byla koupena","pis.account.PurchaseError":"Chyba p\u0159i zaplacen\u00ed","pis.account.SelectPaymentType":"Vyberte typ platby","pis.account.Credit":"Kredit","pis.account.PaymentCard":"Platebn\u00ed karta","pis.account.SelectTariff":"Vyberte j\u00edzdenku","pis.account.NoTariffs":"\u017d\u00e1dn\u00e9 tarify","pis.account.SelectValidty":"Vyberte platnost","pis.account.validFrom":"platnost od","pis.account.validTo":"platnost do","pis.account.SelectZone":"Vyberte z\u00f3nu","pis.account.NoZones":"\u017d\u00e1dn\u00e9 z\u00f3ny","pis.account.Identifier":"Identifik\u00e1tor","pis.account.Validity":"Platnost","pis.account.Description":"Pozn\u00e1mka","pis.account.UnknownStatus":"Nezn\u00e1m\u00fd","pis.account.CancelledStatus":"Zru\u0161en","pis.account.OKStatus":"OK","pis.account.InactiveStatus":"Neaktivn\u00ed","pis.account.BlockedStatus":"Blokov\u00e1no","pis.account.DisabledStatus":"Zru\u0161en","pis.account.AddIdentifier":"P\u0159idat identifik\u00e1tor","pis.account.NoIdentifiers":"\u017d\u00e1dn\u00e9 identifik\u00e1tory","pis.account.SNR":"SNR","pis.account.CustomerProfile":"Kategorie cestuj\u00edc\u00edho","pis.account.ValidityOfCustomerProfile":"Platnost kategorie cestuj\u00edc\u00edho","pis.account.ValidityOfCard":"Platnost karty","pis.account.NewCard":"Nov\u00e1 karta","pis.account.Cards":"Karty","pis.account.INACTIVECard":"NEAKTIVN\u00cd","pis.account.BLOCKEDCard":"BLOKOV\u00c1NO","pis.account.NoCards":"\u017d\u00e1dn\u00e9 karty","pis.account.Informations":"Informace","pis.account.Identifiers":"Identifik\u00e1tory","pis.account.History":"Historie","pis.account.Tickets":"J\u00edzdenky","pis.account.NoActiveTickets":"\u017d\u00e1dn\u00e9 aktivn\u00ed j\u00edzdenky","pis.account.phone":"Telefon","pis.account.SelectUserProfile":"Vyberte slevu","pis.account.SelectCustomerProfile":"Vyberte kategorii cestuj\u00edc\u00edho","pis.account.NoCustomerProfiles":"\u017d\u00e1dn\u00e9 slevy","pis.account.RequestNewCard":"Vy\u017e\u00e1dat novou kartu","pis.account.IdentifierType":"Typ identifik\u00e1toru","pis.account.selectIdentifierType":"vyberte typ identifik\u00e1toru","pis.account.Token\/SNR":"Token\/SNR","pis.account.token_ph":"token","pis.account.cardNumber":"\u010c\u00edslo karty","pis.account.GetToken":"Z\u00edskat","pis.account.ValidFrom_b":"Platnost od","pis.account.ValidTo_b":"Platnost do","pis.account.description_ph":"popis","pis.account.TheIdentifierHasBeenAdded":"Identifik\u00e1tor byl p\u0159id\u00e1n","pis.account.INVALIDTicket":"NEPLATN\u00dd","pis.account.Soon":"Brzy","pis.account.NewTicket":"Nov\u00e1 j\u00edzdenka","pis.account.Prolong":"Prodlou\u017eit","pis.account.AllTickets":"V\u0161echny j\u00edzdenky","pis.account.ValidTickets":"Platn\u00e9 j\u00edzdenky","pis.account.InvalidTickets":"Neplatn\u00e9 j\u00edzdenky","pis.account.NoTickets":"\u017d\u00e1dn\u00e9 j\u00edzdenky","pis.account.MyTickets":"Moje j\u00edzdenky","pis.account.MyProfile":"M\u016fj profil","pis.account.Timeschedules":"J\u00edzdn\u00ed \u0159\u00e1dy","pis.account.Account":"\u00da\u010det","pis.account.ValidityOfTicketIsLongerThanCustomerProfile":"Platnost j\u00edzdenky je del\u0161\u00ed ne\u017e platnost slevy","pis.account.ValidityOfTicketIsLongerThanYourCard":"Platnost j\u00edzdenky je del\u0161\u00ed ne\u017e platnost karty","pis.account.TheTicketIsOverlappingWithOthers":"J\u00edzdenka se p\u0159ekr\u00fdv\u00e1 s jin\u00fdmi zakoupen\u00fdmi j\u00edzdenkami","DoLogin":"P\u0159ihl\u00e1sit","Registration":"Registrace","pis.account.YourCartHasBeenPaid":"V\u00e1\u0161 ko\u0161\u00edk byl zaplacen.","pis.account.YourEmailAddressCouldNotBeVerified":"Va\u0161e emailov\u00e1 adresa nemohla b\u00fdt ov\u011b\u0159ena","pis.account.YourEmailAddressHasBeenVerified":"Va\u0161e emailova adresa byla ov\u011b\u0159ena","pis.account.MyCards":"M\u00e9 karty","pis.account.RequestForANewCardHasBeenSent.WaitForActivateId":"\u017d\u00e1dost o novou kartu byla zasl\u00e1na. Po\u010dkejte pros\u00edm na aktivaci.","pis.account.RequestForANewCardError.TryAgainPlease":"Chyba p\u0159i odesl\u00e1n\u00ed \u017e\u00e1dosti o novou kartu. Zkuste to znovu.","pis.account.amount":"mno\u017estv\u00ed","pis.account.Status":"Status","pis.account.Rejected":"Zam\u00edtnut","pis.account.NotConfirmed":"Nepotvrzen\u00fd","pis.account.Save":"Ulo\u017eit","DateOfBirth":"D\u00e1tum narozen\u00ed","pis.account.phoneNumber_ph":"Telefonn\u00ed \u010d\u00edslo","pis.account.DateOfBirth":"Datum narozen\u00ed","pis.account.cardNumber_l":"\u010c\u00edslo karty","pis.account.relation_l":"Vztah","pis.account.repeatPassword_l":"Zopakovat heslo","pis.account.password_l":"Heslo","pis.account.login_l":"P\u0159ihla\u0161ovac\u00ed jm\u00e9no","pis.account.city_l":"M\u011bsto","pis.account.country_l":"Zem\u011b","pis.account.postCode_l":"PS\u010c","pis.account.streetAndNumber_l":"Ulice a \u010d\u00edslo","pis.account.phoneNumber_l":"Telefonn\u00ed \u010d\u00edslo","pis.account.email_l":"Email","pis.account.dateOfBirth_l":"Datum narozen\u00ed","pis.account.lastName_l":"P\u0159\u00edjmen\u00ed","pis.account.firstName_l":"Jm\u00e9no","pis.account.toChooseTheDiscountItIsNecessaryToFillInTheFollowingData":"pro v\u00fdb\u011br slevy je pot\u0159ebn\u00e9 vyplnit nasleduj\u00edc\u00ed \u00fadaje","pis.account.MissingRequiredData":"Chyb\u011bj\u00edc\u00ed \u00fadaje","pis.account.Address_b":"Adresa","pis.account.PhoneNumber":"Telefonn\u00ed \u010d\u00edslo","pis.account.degree_ph":"titul","pis.account.Degree":"Titul","pis.account.addToProfile":"P\u0159idat do profilu","pis.account.TermsAndConditions_b":"Obchodn\u00ed podm\u00ednky","pis.account.GeneralTermsAndConditions":"V\u0161eobecn\u00e9 obchodn\u00ed podm\u00ednky","pis.account.termsAndConditions":"obchodn\u00edmi podm\u00ednkami","pis.account.IAgreeWith":"Souhlas\u00edm s ","pis.account.TheCardSharingHasNotBeenCancelled":"Sd\u00edlen\u00ed karty nebylo zru\u0161en\u00e9","pis.account.TheCardSharingHasBeenCancelled":"Sd\u00edlen\u00ed karty bylo zru\u0161en\u00e9","pis.account.TheMaximumNumberOfCardSharingHasBeenReached":"Bylo dosa\u017eeno maxim\u00e1ln\u00edho po\u010dtu sd\u00edlen\u00ed karty","pis.account.TheMaximumNumberOfIdentifiersInTheCardHasBeenReached":"Byl dosa\u017een maxim\u00e1ln\u00ed po\u010det identifik\u00e1tor\u00fa na \u00fa\u010dt\u011b","pis.account.NewAccount":"Nov\u00fd \u00fa\u010det","pis.account.header.NEWACCOUNT_h":"NOV\u00dd \u00da\u010cET","pis.account.relation":"vztah","More":"V\u00edce","Type":"Typ","Action":"Akce","Time":"\u010cas","pis.account.CreatedCard":"Vytvo\u0159en\u00e1 karta","pis.account.EditedCard":"Editovan\u00e1 karta","pis.account.AddedIdentifier":"P\u0159idan\u00fd identifik\u00e1tor","pis.account.EditedIdentifier":"Editovan\u00fd identifik\u00e1tor","pis.account.BoughtTicket":"Koupen\u00e1 j\u00edzdenka","pis.account.EditedIdentifierStatus":"Editovan\u00fd status identifik\u00e1toru","pis.account.EditedValidFrom":"Editovan\u00e1 platnost od","pis.account.EditedValidTo":"Editovan\u00e1 platnost do","pis.account.EditedIdentifierType":"Editovan\u00fd typ identifik\u00e1toru","pis.account.EditedDescription":"Editovan\u00e1 pozn\u00e1mka","pis.account.RemovedIdentifier":"Vymazan\u00fd identifik\u00e1tor","pis.account.EditedUser":"Editovan\u00fd u\u017eivatel","pis.account.EditedDiscountType":"Editovan\u00fd typ slevy","pis.account.EditedNextDiscountType":"Editovan\u00fd typ slevy","pis.account.EditedOrganization":"Editovan\u00e1 organizace","pis.account.EditedDiscountValidity":"Editovan\u00e1 platnost slevy","pis.account.EditedNextDiscountValidity":"Editovan\u00e1 platnost dal\u0161\u00ed slevy","pis.account.RequestForPasswordRecoveryError":"Chyba p\u0159i \u017e\u00e1dosti o obnovu hesla","pis.account.GetCardTokenError":"Chyba p\u0159i z\u00edskan\u00ed tokenu platobn\u00ed karty","NewRegistration":"Nov\u00e1 registrace","pis.account.header.PASSWORDCHANGE_h":"ZM\u011aNA HESLA","pis.account.AddId":"P\u0159idat ID","pis.account.Share":"Sd\u00edlet","pis.account.Owner":"Vlastn\u00edk","pis.account.MailDoesNotExists":"Zadan\u00e1 emailova adresa neexistuje","pis.account.emailOfUserToShareCard":"email u\u017e\u00edvatele, kter\u00e9mu chci sd\u00edlet kartu","pis.account.CheckYourEmailBoxAndFollowTheInstructions":"Zkontrolujte svoji emailovu schr\u00e1nku a postupujte podle instrukc\u00ed","pis.account.loginOfUserToShareCard":"P\u0159ihla\u0161ovac\u00ed jm\u00e9no u\u017e\u00edvatele, kter\u00e9mu chci sd\u00edlet kartu","pis.account.AllowBuyTicket":"Povolit koupit j\u00edzdenku","pis.account.RequestForPasswordRecoveryHasBeenSent":"\u017d\u00e1dost o obnovu hesla byla odeslan\u00e1","pis.account.RequestForPasswordRecovery":"Vy\u017e\u00e1dat obnovu hesla","pis.account.AllowInformations":"Povolit informace","pis.account.header.PASSWORDRECOVERY":"OBNOVA HESLA","pis.account.header.PASSWORDRECOVERY_h":"OBNOVA HESLA","pis.account.AllowIdentifiers":"Povolit identifik\u00e1tory","pis.account.Cancel":"Zru\u0161it","pis.account.Reason":"D\u016fvod","pis.account.AllowHistory":"Povolit historii","pis.account.Warning":"Upozornen\u00ed","pis.account.AwaitingApprovalByCarrier":"Po\u010dkejte na schv\u00e1len\u00ed dopravcem","pis.account.Permissions":"Povolen\u00ed","pis.account.ShareCardError":"Chyba p\u0159i sd\u00edlen\u00ed karty","pis.account.YourAccountIsNotApproved":"V\u00e1\u0161 \u00fa\u010det je\u0161te nen\u00ed schv\u00e1len","pis.account.YouCanFindTheReasonInRequestsSection":"D\u016fvod naleznete v sekci \u017e\u00e1dosti","pis.account.TheCardHasBeenSharedSuccessfully":"Karta byla \u00fasp\u011b\u0161ne sd\u00edlen\u00e1","pis.account.ThereIsNotALoginNameForTheEmailAddress":"Neexistuje p\u0159ihlasovac\u00ed jm\u00e9no pro zadanou emailovou adresu","pis.account.Login_u":"P\u0159ihlasovac\u00ed jm\u00e9no","pis.account.Email_u":"Email","pis.account.YouCannotShareTheCardWithYourself":"Nem\u016f\u017eete sd\u00edlet svoj\u00ed kartu se sebou","pis.account.YourAccountHasBeenRejected":"V\u00e1\u0161 \u00fa\u010det byl zam\u00edtnut\u00fd","pis.account.YouCanLogIn":"Zkontrolujte e-mailovou schr\u00e1nku","pis.account.PleaseCheckYourEmailBox":"Zkontrolujte pros\u00edm va\u0161i emailovou schr\u00e1nku","pis.account.Sharing":"Sd\u00edlen\u00ed","pis.account.Name":"Jm\u00e9no","pis.account.BuyTicket":"Koupit j\u00eddenku","pis.account.TheIdentifierAlreadyExistsWithThisToken":"Identifik\u00e1tor s t\u00edmto tokenem u\u017e existuje","pis.account.Relation":"Vztah","pis.account.AllowShare":"Povolit sd\u00edlen\u00ed","pis.account.24HoursHaveNotPassedSinceTheIdentifierWithTheSameTokenWasDeleted":"Neuplynulo 24 hodin od vymaz\u00e1n\u00ed identifik\u00e1toru se stejn\u00fdm tokenem","pis.account.ValidFrom":"Platnost od","pis.account.NoSharing":"\u017d\u00e1dn\u00e9 sd\u00edlen\u00ed","pis.account.NoHistory":"\u017d\u00e1dn\u00e1 historie","pis.account.TheMaximumNumberOfCardsInTheAccountHasBeenReached":"Byl dosa\u017een maxim\u00e1lnej po\u010det karet na \u00fa\u010dt\u011b","pis.account.Admin":"Spr\u00e1vce","pis.account.TheCardHasBeenAlreadyVirtualized":"Karta ji\u017e byla zvirtualizovan\u00e1","pis.account.RemoveIdentifierError":"Chyba p\u0159i zru\u0161en\u00ed identifik\u00e1tora","pis.account.TheIdentifierHasBeenRemoved":"Identifik\u00e1tor byl zru\u0161en","pis.account.RemoveIdentifier":"Zru\u0161it identifik\u00e1tor","pis.account.TheCardNotExistsWithInputData":"Karta se zadan\u00fdmi \u00fadaji neexistuje","pis.account.RequestCardProlong":"Vy\u017e\u00e1dat prodlou\u017een\u00ed karty","pis.account.RequestForTheCardProlongError.TryAgainPlease":"Chyba p\u0159i odes\u00edlan\u00ed \u017e\u00e1dosti o prodlou\u017een\u00ed slevy na karte.","pis.account.MyRequests":"Moje \u017e\u00e1dosti","pis.account.Profile":"Profil","pis.account.Approved":"Schv\u00e1len\u00e1","pis.account.Requests":"\u017d\u00e1dosti","pis.account.RequestForTheCardProlongHasBeenSent.WaitForApprovalIt":"\u017d\u00e1dost o prodlou\u017een\u00ed slevy na karte byla odesl\u00e1na. Po\u010dkejte na aktivaci.","pis.account.CreatingAccount":"Vytvo\u0159en\u00ed \u00fa\u010dtu","pis.account.CreatingCard":"Vytvo\u0159en\u00ed karty","pis.account.ProlongCardDiscount":"Prodlou\u017een\u00ed slevy na kart\u011b","pis.account.ChangePassword":"Zm\u011bnit heslo","pis.account.ThePasswordHasBeenChangedSuccessfully":"Heslo bylo \u00fasp\u011b\u0161n\u011b zm\u011bn\u011bno","pis.account.YouCanLogInWithNewPassword":"M\u016f\u017eete se p\u0159ihl\u00e1sit pomoc\u00ed nov\u00e9ho hesla","pis.account.PasswordChangeError":"Chyba p\u0159i zm\u011bn\u011b hesla\n","pis.account.ChangeDiscountType":"Zm\u011bnit kategorii cestuj\u00edc\u00edho","pis.account.RequestChangeDiscountType":"\u017d\u00e1dost o zm\u011bnu typu slevy","pis.account.RequestForTheChangeDiscountTypeHasBeenSent.WaitForApprovalIt":"\u017d\u00e1dost o zm\u011bnu typu slevy na kart\u011b byla odesl\u00e1na. Po\u010dkejte na schv\u00e1len\u00ed.","pis.account.RequestForTheChangeDiscountTypeError.TryAgainPlease":"Chyba p\u0159i odes\u00edlan\u00ed \u017e\u00e1dosti o zm\u011bnu typu slevy na kart\u011b","pis.account.TheSelectedDiscountTypeIsTheSameAsTheCurrentDiscountType":"Vybran\u00fd typ slevy je stejn\u00fd jako typ slevy na kart\u011b","ChangingCardDiscountType":"Zm\u011bna typu slevy na kart\u011b","pis.account.DiscountTypeHasBeenChanged":"Moment\u00e1ln\u011b nelze zm\u011bnit typ slevy","pis.account.ItIsCurrentlyNotPossibleToProlongTheCard":"Moment\u00e1ln\u011b nelze prodlou\u017eit platnost karty","pis.account.RequestForProfileChange":"\u017d\u00e1dost o zm\u011bnu profilu","pis.account.WaitForApprovalIt":"Po\u010dkejte na schv\u00e1len\u00ed","pis.account.RequestForTheProfileChangeHasBeenSent":"\u017d\u00e1dost o zm\u011bnu profilu byla odesl\u00e1na","pis.account.RequestForTheProfileChangeError":"Chyba p\u0159i \u017e\u00e1dosti o zm\u011bnu profilu","pis.account.TryAgainPlease":"Skuste pros\u00edm znovu","pis.account.photoIsMissing":"Chyb\u00ed fotografie","pis.account.ProfileEdit":"Editace profilu","pis.account.AccountActivated":"\u00da\u010det aktivov\u00e1n","pis.account.RegistrationConfirmation":"Potvrzen\u00ed registrace","pis.account.PasswordRecovery":"Obnova hesla","pis.account.Supplier":"Dodavatel","pis.account.Purchaser":"Odb\u011bratel","pis.account.CardSNR":"SNR karty","pis.account.Subject":"P\u0159edm\u011bt","pis.account.PriceWithVAT":"Cena v\u010detn\u011b sn\u00ed\u017een\u00e9 DPH","pis.account.Paid":"Zaplacen\u00e9","pis.account.Print":"Tisk","pis.account.TaxReceipt":"Da\u0148ov\u00fd doklad","pis.account.ConfirmationOfPurchaseOrderNum.":"Potvrzen\u00ed o zakoupen\u00ed objedn\u00e1vky \u010d.","pis.account.BusinessId":"I\u010cO","pis.account.TaxId":"DI\u010c","pis.account.DateOfOrder":"Datum objedn\u00e1vky","pis.account.OrderNum.":"Objedn\u00e1vka \u010d.","pis.map.on-course":"na spoji","pis.account.VirtualnakartaSNR":"Virtu\u00e1ln\u00ed karta SNR","pis.account.Publictransportcard":"M\u011bstsk\u00e1 karta","pis.account.BankCard":"Bankovn\u00ed karta","pis.account.ChangingCardDiscountType":"Zm\u011bna kategorii cestuj\u00edc\u00edho na kart\u011b\n","pis.account.Validation":"Validace","pis.account.Deposit":"Vklad","pis.account.PurchasedTicket":"Zakoupen\u00fd l\u00edstek","IOwnCard-Virtualization":"M\u00e1m st\u00e1vaj\u00edc\u00ed m\u011bstskou kartu","Logout":"Odhl\u00e1\u0161en\u00ed","pis.account.Add":"P\u0159idat","pis.account.Cancelled":"Zru\u0161en\u00ed","pis.account.CardNumberDoesNotHaveAValidFormat":"Karta nem\u00e1 platn\u00fd form\u00e1t","pis.account.CardWithTheSpecifiedCardNumberHasBeenCancelled":"Karta byla zru\u0161ena","pis.account.CardWithTheSpecifiedCardNumberIsAlreadyExpired":"Karta s t\u00edmto SNR ji\u017e existuje","pis.account.CardWithTheSpecifiedCardNumberIsNotValidYet":"Karta s t\u00edmto SNR nen\u00ed platn\u00e1","pis.account.CardWithTheSpecifiedCardNumberWasNotFound":"Karta s t\u00edmto SNR neexistuje.","pis.account.ClickToSelect":"Vlo\u017eit dokument","pis.account.CreditWithdraw":"V\u00fdb\u011br kreditu","pis.account.DocumentToProveTheSelectedDiscount":"Dokument k dolo\u017een\u00ed n\u00e1roku  na slevu","pis.account.Edit":"Editace","pis.account.Hints":"N\u00e1pov\u011bda","pis.account.IDoNotHaveIsic":"Nem\u00e1m ISIC","pis.account.INVALIDCard":"NEPLATN\u00c1","pis.account.InsertNewDocuments":"Vlo\u017eit nov\u00fd dokument","pis.account.Invoice":"Zjednodu\u0161en\u00fd da\u0148ov\u00fd doklad","pis.account.RequestHasBeenSent":"\u017d\u00e1dost byla odeslan\u00e1","pis.account.RequestHasNotBeenSent":"\u017d\u00e1dost nebyla odeslan\u00e1","pis.account.Send":"Odesl\u00e1no","pis.account.SupportedImageFileFormatsAre":"Podporovan\u00e9 form\u00e1ty obr\u00e1zk\u016f","pis.account.isicNumber":"\u010cislo ISIC","pis.account.TheIsicHasNotBeenVerified":"Isic nebyl ov\u011b\u0159en","pis.account.Nositelnaelektronika":"Smart hodinky\/mobil","NoItems":"\u017d\u00e1dne polo\u017eky","pis.account.BUYTICKET_h":"N\u00e1kup j\u00edzdenky","pis.account.CART_h":"KO\u0160\u00cdK","pis.account.CardValidity":"Platnost karty","pis.account.CheckYourEmail":"Zkontrolova\u0165","pis.account.DiscountValidity":"Platnost kategorie cestuj\u00edc\u00edho","pis.account.ItIsCurrentlyNotPossibleToProlongTheDiscount":"Nen\u00ed mo\u017en\u00e9 prodlou\u017e\u00edt platnost slevy","pis.account.NEWACCOUNT_h":"NOV\u00dd \u00da\u010cET","pis.account.NoQrCode":"\u017d\u00e1dny QR k\u00f3d","pis.account.ProlongCardDiscountValidity":"Prodlou\u017eit kategorie cestuj\u00edc\u00edho","pis.account.ProlongCardValidity":"Prodlou\u017eit platnost karty","pis.account.ProvidedCardNumberCheckLetter-AtItsVeryEnd-IsMissingOrIsNotValid":"Nespr\u00e1vny form\u00e1t karty","pis.account.ProvidedCardOrCardholderIsNotEligibleForSpecifiedDiscount":"Karta nebo u\u017e\u00edvatel nem\u00e1 n\u00e1rok na dan\u00fd typ slevy","pis.account.ProvidedCardholdersNameDoesNotMatchTheNameDisplayedOnTheCard":"Jm\u00e9no dr\u017eitele karty se nezhoduje s jm\u00e9nem zobrazen\u00fdm na karte","pis.account.RequestCardDiscountProlong":"\u017d\u00e1dost o prodlu\u017een\u00ed slevy karty","pis.account.RequestForTheDiscountCardProlongError.TryAgainPlease":"\u017d\u00e1dost o prodlu\u017een\u00ed byla ne\u00fasp\u011b\u0161n\u00e1. Sk\u00faste znova","pis.account.RequestForTheDiscountCardProlongHasBeenSent.WaitForApprovalIt":"\u017d\u00e1dost byla odeslan\u00e1. \u010cekejte na schv\u00e1len\u00ed","pis.account.SimpfliedInvoice":"Zjednodu\u0161en\u00fd da\u0148ov\u00fd doklad","pis.account.TIMESCHEDULES_h":"J\u00cdZDN\u00cd \u0158\u00c1DY","pis.account.Vehicle":"Vozidlo","pis.account.YouDoNotMeetTheAgeLimitForTheSelectedDiscountType":"Nespln\u011bna podm\u00ednka v\u011bku pro vybranou slevu","pis.account.YourTicketHasBeenPaid":"V\u00e1\u0161 l\u00edstek byl zaplacen.","pis.account.or":"nebo","pis.account.pcs":"ks","pis.account.BoughtTickets":"Zakoupen\u00e9 j\u00edzdenky","pis.account.Show":"Zobrazit","pis.account.identifier_ph":"identifik\u00e1tor","pis.account.DisplayingTicketsBasedOnAVariableSymbol":"Zobrazen\u00ed l\u00edstku na z\u00e1klad\u011b variabiln\u00edho symbolu","pis.account.variableSymbol_p":"variabiln\u00ed symbol","pis.account.Print_t":"Vytisknout","pis.account.Close_t":"Zav\u0159\u00edt","pis.account.BirthCertificate":"Rodn\u00fd list","pis.account.BloodDonationCertificate":"Potvrzen\u00ed o d\u00e1rcovstv\u00ed krve","pis.account.InformationsOnPersonalDataProcessing":"Informace o zpracov\u00e1n\u00ed osobn\u00edch \u00fadaj\u016f","pis.account.IAgreeWithh":"Beru na v\u011bdom\u00ed","pis.account.IDCard":"Ob\u010dansk\u00fd pr\u016fkaz","pis.account.Buy":"Koupit","pis.account.InsuranceCard":"Pr\u016fkaz poji\u0161t\u011bnce","pis.account.PleaseInsertAllRequiredDocumentsToValidateDiscount":"Pros\u00edm vlo\u017ete v\u0161echny po\u017eadovan\u00e9 dokumenty","pis.account.PleaseInsertAtLeastOneRequiredDocumentsToValidateDiscount":"Pros\u00edm vlo\u017ete alespo\u0148 jeden z po\u017eadovan\u00fdch dokument\u016f","pis.account.TrainDriverLicence":"\u0158idi\u010dsk\u00fd pr\u016fkaz \u0159idi\u010de vlaku","pis.account.AttendanceCertificate":"Potvzen\u00ed o n\u00e1v\u0161t\u011bv\u011b \u0161koly","pis.account.BusDriverLicence":"\u0158idi\u010dsk\u00fd pr\u016fkaz D","pis.account.CarDriverLicence":"\u0158idi\u010dsk\u00fd pr\u016fkaz B ","pis.account.Verify":"Ov\u011b\u0159it","pis.account.personalDataProcessing":"Informace o zpracov\u00e1n\u00ed osobn\u00edch \u00fadaj\u016f","pis.account.informationsOnPersonalDataProcessings":"informacemi o zpracovan\u00ed osobn\u00edch \u00fadaj\u016f","pis.account.TramDriverLicence":"Osv\u011bd\u010den\u00ed o sp\u016fsobilosti k \u0159izen\u00ed tramvaje","pis.account.ConfirmationOfPension":"Potvrzeni o d\u016fchodu","pis.account.DisabilityCard":"Pr\u016fkaz ZTP","pis.account.DocumentToDiscountValidate":"Doklad","pis.account.ConfirmationofSocialInsuranceAgency":"Potvrzen\u00ed z \u010cSSZ","pis.account.search_ph":"vyhledat","pis.account.Poland_c":"Polsko","pis.account.Ukraine_c":"Ukrajina","pis.account.Hungary_c":"Ma\u010farsko","pis.account.Austria_c":"Rakousko","pis.account.Germany_c":"N\u011bmecko","pis.account.Slovakia_c":"Slovensko","pis.account.CzechRepublic_c":"\u010cesko","pis.account.maximalDeposit":"Maxim\u00e1lni vklad","pis.account.minimalDeposit":"Minim\u00e1lni vklad","pis.destinationStop":"Kone\u010dn\u00e1 zast\u00e1vka\n","pis.sidebar.Schedules":"J\u00edzdni \u0159\u00e1dy","pis.sidebar.Departures":"Odjezdy","pis.account.CardDeposit":"Vklad na kartu","pis.account.IDeclareThatTheRegistrationOfTheChildIsWithTheConcentOfTheLegalRepresentative":"Prohla\u0161uji, \u017ee registrace d\u00edt\u011bte je se souhlasem z\u00e1konn\u00e9ho z\u00e1stupce.","pis.account.photo":"Pr\u016fkazov\u00e1 fotografie","pis.account.FieldsMarkedWithAnAsteriskAreRequired":"Pole ozna\u010den\u00e1 hv\u011bzdi\u010dkou jsou povinn\u00e1","pis.account.correctForm":"po\u017eadovan\u00fd form\u00e1t","pis.account.forExample":"nap\u0159\u00edklad","pis.sidebar.lines-crossing-bus-stop":"  ","pis.account.characters":"znak\u016f","pis.account.min.":"min.","pis.account.DoNotShowAnymore":"Ji\u017e v\u00edce nezobrazovat","pis.account.ItIsNotAbleToBuySelectedTariffAtTheMoment":"Moment\u00e1ln\u011b nelze koupit tenhle typ j\u00edzdenky","pis.account.TheTariffIsAbleToBuyBetween":"J\u00edzdenku \u017ee mo\u017en\u00e9 zakoupit v obdob\u00ed","pis.account.Load":"Na\u010d\u00edst","AreYouSureYouWantToRemoveTheIdentifier":"Jste si jisti, \u017ee chcete vymazat tento identifik\u00e1tor?","Yes":"Ano","No":"Ne","NecessaryCookiesText":"Tyto cookies jsou pot\u0159ebn\u00e9 pro zaji\u0161t\u011bn\u00ed z\u00e1kladn\u00edch funkc\u00ed pro chod webov\u00e9 str\u00e1nky. Deaktivac\u00ed t\u011bchto cookies by webov\u00e1 str\u00e1nka nefungovala spr\u00e1vn\u011b, a proto jsou ve v\u00fdchoz\u00edm nastaven\u00ed povoleny a nelze je deaktivovat.","AnalyticsCookiesText":"Analytick\u00e9 cookies n\u00e1m pom\u00e1haj\u00ed pochopit interakci n\u00e1v\u0161t\u011bvn\u00edk\u016f s webovou str\u00e1nkou shroma\u017e\u010fov\u00e1n\u00edm informac\u00ed o jejich chov\u00e1n\u00ed na webov\u00e9 str\u00e1nce.","AllowAll":"P\u0159ijmout v\u0161e","ThisWebsiteUsesCookies":"T\u00e1to webov\u00e1 str\u00e1nka pou\u017e\u00edva cookies","NecessaryCookies":"Technick\u00e9 cookies","AnalyticsCookies":"Analytick\u00e9 cookies","Deny":"Odm\u00edtnout","Save":"Ulo\u017eit","Settings":"Nastaven\u00ed cookies","CookieWindowHeader":"Na va\u0161em soukrom\u00ed n\u00e1m z\u00e1le\u017e\u00ed","CookieWindowText":"Soubory cookies pou\u017e\u00edv\u00e1me k zaji\u0161t\u011bn\u00ed z\u00e1kladn\u00edch funkc\u00ed a anal\u00fdze informac\u00ed o v\u00fdkonu a pou\u017e\u00edv\u00e1n\u00ed webov\u00fdch str\u00e1nek.","pis.account.TheFaceHasNotBeenRecognized":"Obli\u010dej nebyl rozpozn\u00e1n","pis.account.MakeSureTheWholeFaceIsCenteredInCircleOrUploadANewPhoto":"Ujist\u011bte se, \u017ee je cel\u00fd obli\u010dej vycentrov\u00e1n v kruhu, nebo nahrajte novou fotografii","pis.account.ReasonInvoiceDisabled":"Zjednodu\u0161en\u00fd da\u0148ov\u00fd doklad do\u010dasn\u011b nelze zobrazit, s po\u017eadavkem kontaktujte","pis.account.Taps":"Tapy","pis.account.email.CardDeposit":"Potvrzen\u00ed vkladu","pis.account.email.BoughtTicket":"Potvrzen\u00ed zakoupen\u00ed j\u00edzdenky"}' || "[]";
+    
+    localization = localization.replace(/\\n/g, "\\n")
+               .replace(/\\'/g, "\\'")
+               .replace(/\\"/g, '\\"')
+               .replace(/\\&/g, "\\&")
+               .replace(/\\r/g, "\\r")
+               .replace(/\\t/g, "\\t")
+               .replace(/\\b/g, "\\b")
+               .replace(/\\f/g, "\\f")
+                .replace(/[\u0000-\u0019]+/g,"");  
+                
+
+    pis.localization.setTexts(JSON.parse(localization));
+    pis.localization.setLocalizationShorthand('cz');
+
+    if (pis.settings.themeColor)
+    {
+        document.documentElement.style.setProperty("--main-color", pis.settings.themeColor);
+    }
+
+</script>
+
+
+<!-- Pridal Michal Trnka 30.01.2023 -->
+<script src="/js/vueBuild/runtime.5836a60504b76d88c84e.js"></script><script src="/js/vueBuild/vendors.00343a307a96deada00d.js"></script><script src="/js/vueBuild/main.f7067db758609358fc01.js"></script><!---->
+
+
+<script>
+    
+    pis.ajax.getLinesWithRoutes = '/index/getLinesWithRoutes';
+    pis.ajax.getRoute = '/index/getRoute';
+    pis.ajax.getStopsOnRoute = '/index/getStopsOnRoute';
+    pis.ajax.getStopsOnTrip = '/index/getStopsOnTrip';
+    pis.ajax.getPlatformsDataWithHistory = '/index/getPlatformsDataWithHistory';
+    pis.ajax.getLineStops = '/index/getLineStops';
+    pis.ajax.getLineStopList = '/index/getLineStopList';
+    pis.ajax.getAllStops = '/index/getAllStops';
+    pis.ajax.getAllPlatforms = '/index/getAllPlatforms';
+    pis.ajax.getAllVehicles = '/index/getAllVehicles';
+    pis.ajax.getAllLines = '/index/getAllLines';
+    pis.ajax.getStopRouteSchedule = '/index/getStopRouteSchedule';
+    pis.ajax.getStopLineSchedule = '/index/getStopLineSchedule';
+    pis.ajax.getPlatformLineSchedule = '/index/getPlatformLineSchedule';
+    pis.ajax.getTripsOnStop = '/index/getTripsOnStop';
+    pis.ajax.getTripsOnPlatform = '/index/getTripsOnPlatform';
+    pis.ajax.getDeparturesOnStopWeb = '/index/getDeparturesOnStopWeb';
+    pis.ajax.getDeparturesOnPlatformWeb = '/index/getDeparturesOnPlatformWeb';
+    pis.ajax.getAnnouncementsRepeat = '/index/getAnnouncementsRepeat';
+    pis.ajax.getAllRtdVehicles = '/index/getAllRtdVehicles';
+    pis.ajax.getGeoLocation = '/index/getGeoLocation';
+    pis.ajax.getAllPlaces = '/index/getAllPlaces';
+
+
+</script>
+    </div>
+</div>
+
+<!-- <div id="sidebar" class="col-lg-3" style="">
+
+    <div class="row">
+               
+                    
+    </div>
+
+</div> -->                </div>
+            </div>
+        </div>
+
+        
+
+         <div id="modal-view">
+            <!-- Modal -->
+            <div class="modal fade" id="modal-efcvehicleevidence-main" tabindex="-1" role="dialog" aria-labelledby="modal-efcvehicleevidence-main" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div id="modal-efcvehicleevidence-main-content" class="modal-content">  
+                        <div id="modal-efcvehicleevidence-main-content-body" class="modal-body">
+
+                        </div>
+                        <div class="modal-footer">
+                        </div>
+                    </div>
+                </div>
+            </div>  
+        </div>
+        
+        <script>	               
+            function modalView(star) {
+                $('#modal-free').modal('show');
+                $("#modal-free-content").load(star);
+            }
+        </script>
+    </body>
+</html>

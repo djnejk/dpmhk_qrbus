@@ -1,0 +1,50 @@
+@media print {
+  .timeschedule {   
+    color-adjust: exact !important; /*firefox & IE */
+    -webkit-print-color-adjust: exact !important; /*chrome & webkit browsers*/
+  } 
+}
+
+* {
+    font-family: 'Source Sans Pro', sans-serif !important;
+}
+
+.timeschedule {
+    display: inline-block;
+    min-width: 500px;   
+    border: 1px solid #009899;    
+    color: #009899;  
+    overflow: hidden;
+    cursor: auto;    
+}
+
+.timeschedule__row {
+    display: flex;    
+}
+
+.timeschedule__row:nth-child(odd) {
+    display: flex;
+    background-color: #f2f2f2;
+}
+
+.timeschedule__row > div {    
+    font-size: 14px;
+}
+
+.timeschedule__cell-hh {
+    padding: 4px 12px;  
+    background-color: #009899;
+    font-weight: 600;
+    color: white;    
+}
+
+.timeschedule__cell-mm {
+    flex: 1;
+    padding: 4px 8px 4px 6px;
+    color: black;
+}
+
+.timeschedule__cell-mm-value {   
+    color: #585858;
+    padding: 2px 4px;
+}
