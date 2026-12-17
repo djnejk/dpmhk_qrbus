@@ -8,7 +8,7 @@ Projekt jsem sestavil pro vzdělávací účely. Na jednom místě ukazuje, jak 
 
 ![Hradec Králové a trasa linky 27 s vozidlem u Adalbertina. Vpravo je schéma zastávek a přepínač směru.](docs/screenshots/mapa-hk.png)
 
-*Linka 27 v Hradci Králové. Mapové podklady © [přispěvatelé OpenStreetMap](https://www.openstreetmap.org/copyright). Odjezdy a polohy vozidel na snímcích zachycují dřívější stav provozu.*
+
 
 > [!IMPORTANT]
 > **Lokální web komunikuje s ostrým systémem QRbus.** Přihlášení, změny údajů a objednávky se odesílají skutečné službě. Pro běžný nákup jízdenek doporučuji [oficiální portál](https://dpmhk.qrbus.me/). Jan Novák, jeho karta, jízdenka i částky níže jsou smyšlené údaje použité pouze při pořizování snímků. Platební brána byla pro ukázku simulovaná.
