@@ -41,6 +41,7 @@
     const title = dialog.querySelector('h2');
     const message = dialog.querySelector('#qr-message');
     const note = dialog.querySelector('#qr-note');
+    const timer = dialog.querySelector('#qr-countdown');
     const primary = dialog.querySelector('.qr-primary');
     const secondary = dialog.querySelector('.qr-secondary');
     let pending = false;
@@ -54,19 +55,19 @@
         const icon = document.createElement('span');
         icon.className = 'glyphicons glyphicons-lock';
         icon.setAttribute('aria-hidden', 'true');
-        const label = document.createElement('span');
-        primary.replaceChildren(icon, label);
+        primary.replaceChildren(icon, copy.pay);
 
         function tick() {
             const remaining = deadline - performance.now();
             if (remaining <= 0) {
+                timer.textContent = '';
                 primary.classList.remove('qr-locked');
                 primary.textContent = copy.pay;
                 primary.disabled = false;
                 return;
             }
             const seconds = Math.ceil(remaining / 1000);
-            label.textContent = en ? `Unlocks in ${seconds}s` : `Odemkne se za ${seconds} s`;
+            timer.textContent = en ? `Unlocks in ${seconds}s` : `Odemkne se za ${seconds} s`;
             countdown = setTimeout(tick, Math.ceil(remaining - (seconds - 1) * 1000));
         }
         tick();
@@ -112,6 +113,7 @@
     dialog.onclose = () => {
         if (dialog.open) return;
         clearTimeout(countdown);
+        timer.textContent = '';
         primary.classList.remove('qr-locked');
         primary.onclick = null;
     };

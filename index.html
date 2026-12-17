@@ -237,8 +237,9 @@ wertyz.applicationSettings.baseSettings.setBasePath('');
     <p id="qr-message" aria-live="polite"></p>
     <p id="qr-note"></p>
     <div class="qr-actions">
+        <span id="qr-countdown" role="timer"></span>
         <button type="button" class="qr-secondary"></button>
-        <button type="button" class="qr-primary"></button>
+        <button type="button" class="qr-primary" aria-describedby="qr-countdown"></button>
     </div>
 </dialog>
 <script src="/js/checkout.js"></script>
