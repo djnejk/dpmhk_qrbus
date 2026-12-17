@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="cs">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -27,6 +27,7 @@
 <link href="/css/glyphicons.css" media="screen" rel="stylesheet" type="text/css">
 <link href="/css/bootstrap.min.css" media="screen" rel="stylesheet" type="text/css">
 <link href="/img/favicon.png" rel="icon">
+<link href="/css/checkout.css" rel="stylesheet">
 
           
         
@@ -230,7 +231,17 @@ wertyz.applicationSettings.baseSettings.setBasePath('');
 </script>
 
 
-<!-- Pridal Michal Trnka 30.01.2023 -->
+<dialog id="qr-checkout" aria-labelledby="qr-title" aria-describedby="qr-message qr-note">
+    <div class="qr-kicker"><span class="glyphicons glyphicons-credit-card" aria-hidden="true"></span> QRbus</div>
+    <h2 id="qr-title"></h2>
+    <p id="qr-message" aria-live="polite"></p>
+    <p id="qr-note"></p>
+    <div class="qr-actions">
+        <button type="button" class="qr-secondary"></button>
+        <button type="button" class="qr-primary"></button>
+    </div>
+</dialog>
+<script src="/js/checkout.js"></script>
 <script src="/js/vueBuild/runtime.5836a60504b76d88c84e.js"></script><script src="/js/vueBuild/vendors.00343a307a96deada00d.js"></script><script src="/js/vueBuild/main.f7067db758609358fc01.js"></script><!---->
 
 

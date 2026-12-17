@@ -46,6 +46,7 @@ if (preg_match('~^/(?:index\.html|buy|finalize|account(?:/[a-zA-Z0-9_/-]+)?)?$~D
     header('Content-Type: text/html; charset=utf-8');
     $html = file_get_contents($root . '/index.html');
     if ($language === 'en') {
+        $html = strtr($html, ['lang="cs"' => 'lang="en"', "setLocalizationShorthand('cz')" => "setLocalizationShorthand('en')"]);
         $html = str_replace(trim(file_get_contents($root . '/js/cs.js')),
                             trim(file_get_contents($root . '/js/en.js')), $html);
     }
