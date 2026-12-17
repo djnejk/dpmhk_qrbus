@@ -1,0 +1,31 @@
+# Local QRbus site. Include this server block inside nginx's http {} block.
+# 1. Set root to the absolute repository path (use forward slashes on Windows).
+# 2. Start PHP with cURL enabled, for example:
+#    php-cgi -d enable_post_data_reading=0 -d display_errors=0 -b 127.0.0.1:9000
+#    For PHP-FPM, adjust fastcgi_pass to match the pool's listen address.
+# 3. Run nginx -t, reload nginx, then open http://127.0.0.1:8080/
+# Use the numeric loopback address: server.php checks the Host and Origin.
+
+server {
+    listen 127.0.0.1:8080;
+    server_name 127.0.0.1;
+    root /srv/dpmhk_qrbus;
+
+    # Account and payment URLs can contain identifiers.
+    access_log off;
+
+    # Always execute the router, including for static assets and Vue routes.
+    # Never serve arbitrary repository files or execute a user-supplied path.
+    location / {
+        include fastcgi_params;
+        fastcgi_param SCRIPT_FILENAME $document_root/server.php;
+        fastcgi_param PHP_VALUE "enable_post_data_reading=0\ndisplay_errors=0";
+        fastcgi_pass 127.0.0.1:9000;
+
+        # Allow the router's two 90-second read attempts. Do not retry orders.
+        fastcgi_read_timeout 190s;
+        fastcgi_next_upstream off;
+        fastcgi_cache off;
+        fastcgi_max_temp_file_size 0;
+    }
+}
