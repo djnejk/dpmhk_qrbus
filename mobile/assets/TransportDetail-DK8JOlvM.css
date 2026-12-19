@@ -1,0 +1,1 @@
+#sheet-container{transition:all .2s ease-out}#sheet-container.sheet-visible{display:block;top:40%}#sheet-container.sheet-hidden{top:100%}#sheet-container.show-rolled-detail{top:0%;height:100%!important;transform:none!important}

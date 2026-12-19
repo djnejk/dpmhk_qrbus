@@ -2,7 +2,7 @@
 
 [Zpět na README](../README.md)
 
-Tento neoficiální přehled popisuje požadavky webového klienta. Rozhraní se může měnit spolu s portálem. Cesty jsou relativní k adrese `http://127.0.0.1:8766`. PHP proxy zachovává cestu a směruje ji na `https://dpmhk.qrbus.me`.
+Tento neoficiální přehled popisuje požadavky webového klienta. Rozhraní se může měnit spolu s portálem. [Mobilní API](#mobilní-api) má vlastní adresu. Desktopové cesty jsou relativní k adrese `http://127.0.0.1:8766`. PHP proxy zachovává cestu a směruje ji na `https://dpmhk.qrbus.me`.
 
 ## První dotaz bez účtu
 
@@ -32,7 +32,7 @@ Jedna zastávka může mít několik nástupišť. Pole `id` označuje konkrétn
 
 ## Mapa a jízdní řády
 
-Všechny cesty v této části začínají `/index/`. Způsob sestavení požadavků je vidět v [mapovém klientovi](../js/index/main.js).
+Všechny cesty v této části začínají `/index/`. Způsob sestavení požadavků je vidět v [mapovém klientovi](../desktop/js/index/main.js).
 
 | Metoda a cesta | Obsah odpovědi |
 | --- | --- |
@@ -93,6 +93,51 @@ Parametry ve složených závorkách zastupují hodnoty z vybrané karty, tarifu
 
 ## Chyby spojení
 
-Proxy při vybraných dočasných chybách jednou zopakuje čtení dopravních dat přes GET, ověření relace, načtení zemí, jazyků, nastavení nebo detailu účtu. Přihlášení, odhlášení, změny dat ani nákupy automaticky neopakuje.
+Proxy při vybraných dočasných chybách jednou zopakuje čtení dopravních dat přes GET, ověření relace a vybrané dotazy na země, jazyky, nastavení, mapové prvky nebo detail účtu. Jeden pokus u těchto čtení má limit 20 sekund. Přihlášení, odhlášení, změny dat ani nákupy automaticky neopakuje.
 
 Pokud spojení selže v cURL, lokální server vrátí HTTP 502 a číslo chyby v hlavičce `X-QRbus-Curl-Error`. Pokud odpověděl vzdálený server, proxy předá jeho HTTP stav. Před opakováním platby vždy ověřte stav objednávky.
+
+
+## Mobilní API
+
+Mobilní frontend posílá JSON na místní `http://127.0.0.1:8767/api/…`. Proxy zachová cestu, metodu, dotaz a tělo a předá je na `https://m.dpmhk.qrbus.me`. Mobilní požadavky se nepřevádějí na desktopové. Následující výběr vychází z požadavků webu a ze sestaveného mobilního klienta.
+
+### Otevření stránky a relace
+
+Při přímém otevření například `/account/login` načte PHP stejnou cestu na mobilním portálu. Z odpovědi převezme relační cookies a prohlížeči vydá místní HTML. Následné `POST /api/settings/getGlobalSettings` může obsahovat `currentViewData` pro danou obrazovku. Při běžném otevření `/` bez parametrů aplikace tento úvodní požadavek vynechá.
+
+Prohlížeč sdílí cookies mezi porty stejného hostitele. Mobilní proxy proto ukládá jejich názvy s předponou `qrm_` a před odesláním do QRbusu je převádí zpět. Desktopová proxy používá pouze `SSID`. Přihlášení do jedné aplikace nepřihlásí uživatele do druhé.
+
+### Vybrané mobilní požadavky
+
+| Metoda | Cesta | Účel |
+| --- | --- | --- |
+| POST | `/api/settings/getGlobalSettings` | Nastavení aplikace, hranice mapy a výchozí střed |
+| POST | `/api/rest/cards/getCountries` | Země pro formuláře |
+| POST | `/api/rest/rtdwebglobal/getNearElements` | Nejbližší prvky k zadané poloze |
+| POST | `/api/rest/rtdwebglobal/getElements` | Prvky v aktuálním výřezu mapy |
+| POST | `/api/rest/rtdwebglobal/searchElements` | Vyhledání zastávky |
+| POST | `/api/rest/rtdwebglobal/getVehicleStatus` | Stav vozidel v mapě |
+| POST | `/api/rest/tablecommunication/getDeparturesOnPlatformWeb` | Odjezdy na nástupišti |
+| POST | `/api/auth/signIn`, `/api/auth/signOut` | Přihlášení a odhlášení |
+| POST | `/api/auth/getAccountDetail` | Detail účtu |
+| POST | `/api/rest/publiccards/getCardHistory` | Historie karty |
+| POST | `/api/rest/publiccards/getCardTariffs` | Nabídka tarifů |
+| POST | `/api/rest/publiccards/computeTicketPrice` | Výpočet ceny |
+| POST | `/api/sale/buyTickets` | Vytvoření skutečné objednávky |
+
+Při platbě za jízdenku přes bránu čeká klient na potvrzení v [platebním okně](../README.md#platba-na-mobilu). Teprve po odemčení tlačítka a úspěšném otevření nové karty odešle `buyTickets`. Odkaz z `gatewayUrl` otevře beze změny. Volby **Zaplaceno** a **Zrušeno** neodesílají další objednávku. Místní `/finalize?order=1` není doklad o přijetí platby.
+
+### Příklad bez přihlášení
+
+Příklad načtení nastavení bez účtu z konzole na mobilním webu.
+
+```js
+const response = await fetch('/api/settings/getGlobalSettings', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' }
+});
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const { settings } = await response.json();
+console.log(settings.areaData);
+```

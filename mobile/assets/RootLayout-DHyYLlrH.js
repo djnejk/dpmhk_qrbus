@@ -1,0 +1,1 @@
+import{_ as o,V as e,W as t,Y as a}from"./index-BAA3hZC5.js";const n=e({name:"RootLayout"});function s(c,r,_,p,f,u){return a(),t("div")}const d=o(n,[["render",s],["__file","RootLayout.vue"]]);export{d as default};

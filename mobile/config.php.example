@@ -1,0 +1,10 @@
+<?php
+declare(strict_types=1);
+
+// Full origins without a trailing slash. Production requires HTTPS.
+return [
+    'environment' => 'local',
+    'url' => 'http://127.0.0.1:8767',
+    'desktopUrl' => 'http://127.0.0.1:8766',
+    'autoRedirect' => true,
+];

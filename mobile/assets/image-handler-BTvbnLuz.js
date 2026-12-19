@@ -1,0 +1,1 @@
+const l={async handleFileChange(r){return new Promise((s,t)=>{const o=r.input?r.input.target:r.target,a=o.files[0];if(a){const n=new FileReader;n.onload=e=>{const i=e.target.result;o.value="",s(i)},n.onerror=e=>{console.error("FileReader error",e),t(e)},n.readAsDataURL(a)}else t(new Error("No file selected"))})}};export{l as i};

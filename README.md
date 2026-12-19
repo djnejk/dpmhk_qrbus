@@ -1,17 +1,17 @@
 # DPmHK QRbus
 
-**Neoficiální 1:1 rebuild webového portálu QRbus Dopravního podniku města Hradce Králové.**
+**Neoficiální 1:1 rebuild desktopového a mobilního portálu QRbus Dopravního podniku města Hradce Králové.**
 
-Projekt jsem sestavil pro vzdělávací účely. Na jednom místě ukazuje, jak se z dat o linkách a vozidlech skládá mapa, jak se ke kartě cestujícího přiřazují jízdenky a jak e-shop předává objednávku platební bráně.
+Projekt jsem sestavil pro vzdělávací účely. Obsahuje dvě samostatné webové aplikace podle [desktopového](https://dpmhk.qrbus.me/) a [mobilního](https://m.dpmhk.qrbus.me/) portálu. Každá má vlastní frontend, nastavení a PHP proxy. Obě umožňují vyhledat spoj, prohlížet odjezdy a pracovat s účtem cestujícího.
 
-[Spuštění](#spuštění) · [Jízdní řády](#jízdní-řády) · [Účet a karta](#účet-a-karta) · [Platba kartou](#platba-kartou) · [Přehled API](docs/api.md) · [English summary](#english-summary)
+[Spuštění](#spuštění) · [Mobilní web](#mobilní-web) · [Platba na mobilu](#platba-na-mobilu) · [Jízdní řády](#jízdní-řády) · [Účet a karta](#účet-a-karta) · [Platba kartou](#platba-kartou) · [Přehled API](docs/api.md) · [English summary](#english-summary)
+
+> [!IMPORTANT]
+> **Obě aplikace komunikují s ostrým systémem QRbus.** Přihlášení, změny údajů a objednávky se odesílají skutečné službě. Pro běžný nákup jízdenek doporučuji [oficiální portál](https://dpmhk.qrbus.me/).
 
 ![Hradec Králové a trasa linky 27 s vozidlem u Adalbertina. Vpravo je schéma zastávek a přepínač směru.](docs/screenshots/mapa-hk.png)
 
-
-
-> [!IMPORTANT]
-> **Lokální web komunikuje s ostrým systémem QRbus.** Přihlášení, změny údajů a objednávky se odesílají skutečné službě. Pro běžný nákup jízdenek doporučuji [oficiální portál](https://dpmhk.qrbus.me/). Jan Novák, jeho karta, jízdenka i částky níže jsou smyšlené údaje použité pouze při pořizování snímků. Platební brána byla pro ukázku simulovaná.
+Na snímcích účtu vystupuje fiktivní cestující Jan Novák. Údaje o kartě, jízdence a zůstatku jsou ukázkové. Platební bránu jsem při pořizování snímků simuloval.
 
 ## Spuštění
 
@@ -19,44 +19,92 @@ Potřebujete PHP s rozšířením cURL, připojení k internetu a moderní prohl
 
 ### Lokální spuštění
 
-Ve Windows spusťte [start.cmd](start.cmd) v kořeni projektu. Při prvním spuštění vytvoří lokální `config.php` podle [config.php.example](config.php.example). Existující nastavení zachová. Pokud je port 8766 obsazený, druhý server nespustí.
-
-Při ručním spuštění nejprve vytvořte konfiguraci. Tento krok stačí udělat jednou.
+Ve Windows spusťte [start.cmd](start.cmd). V terminálu v kořeni projektu můžete použít stejný [spouštěč](start.php) přímo.
 
 ```sh
-# Linux a macOS
-test -f config.php || cp config.php.example config.php
+php start.php
 ```
 
-```powershell
-# Windows PowerShell
-if (!(Test-Path config.php)) { Copy-Item config.php.example config.php }
-```
+Spouštěč potřebuje `proc_open`. V každé složce vytvoří chybějící `config.php` z místního vzoru, existující soubory zachová a ověří vzájemné odkazy. Spustí dva samostatné PHP servery. Oba ukončíte pomocí **Ctrl+C**.
 
-Potom v kořeni projektu spusťte server.
-
-```sh
-php -d enable_post_data_reading=0 -d display_errors=0 -S 127.0.0.1:8766 server.php
-```
-
-Otevřete [mapu](http://127.0.0.1:8766/) nebo [přihlášení](http://127.0.0.1:8766/account/login). Použijte adresu `127.0.0.1`. Samostatné otevření `index.html` nespustí PHP proxy. Server ukončíte pomocí **Ctrl+C**.
-
-### Nastavení prostředí
-
-V každé instalaci upravujte pouze `config.php` v kořeni projektu. Git tento soubor ignoruje. V repozitáři je pouze [vzor](config.php.example). Do pole `host` patří název hostitele bez protokolu, portu a cesty.
-
-| `environment` | `host` | Přístup |
+| Web | Výchozí adresa | Konfigurace |
 | --- | --- | --- |
-| `local` | `127.0.0.1` | HTTP pouze z místního počítače. Port určuje webový server. |
-| `production` | Vlastní doména | HTTPS na výchozím portu 443. Server kontroluje doménu a původ požadavku. |
+| Desktop | [127.0.0.1:8766](http://127.0.0.1:8766/) | [desktop/config.php.example](desktop/config.php.example) |
+| Mobil | [127.0.0.1:8767](http://127.0.0.1:8767/) | [mobile/config.php.example](mobile/config.php.example) |
 
-**Obě prostředí komunikují s ostrým QRbus.** Volba prostředí nastavuje přístup k webu a zabezpečení cookies. Nepřepíná platební bránu do testovacího režimu.
+Otevřete kteroukoliv z adres. Každý web sám vyhodnotí typ zařízení. Telefony a tablety směruje na mobilní verzi, počítače na desktop. Rozhoduje identifikace prohlížeče a u iPadu s desktopovým režimem také podpora dotyku. Samotné zúžení okna nepřepne verzi. Na počítači můžete mobilní web vyzkoušet pomocí emulace telefonu v prohlížeči a obnovení stránky.
 
-Pro místní Nginx je k dispozici [nginx.config.example](nginx.config.example). Při nasazení na vlastní doméně použijte platný certifikát, přesměrování HTTP na HTTPS a omezení přístupu pro oprávněné uživatele. Nginx musí předat PHP-FPM informaci o HTTPS (`fastcgi_param HTTPS $https if_not_empty;`). Aplikační požadavky směrujte do `server.php`. Zabraňte přímému stahování konfiguračních souborů i jejich záloh.
+Přesměrování zachová odpovídající stránku přihlášení, registrace, obnovy hesla, účtu nebo košíku. Ostatní běžné stránky vedou na úvod druhého webu. Přihlašovací relace a obsah košíku se mezi weby nepřenášejí. Parametry dotazu se do cílové adresy nekopírují. API, odeslané formuláře, změna hesla s tokenem a dokončení platby zůstanou v původním systému.
 
-Při chybě **500** zkontrolujte přítomnost, čitelnost a syntaxi `config.php` příkazem `php -l config.php`. Při chybě **403** porovnejte adresu v prohlížeči s nastavením prostředí, domény a HTTPS.
+### Nastavení prostředí a hostingu
 
-## Jízdní řády
+Každá aplikace používá vlastní soukromý `config.php`. Git sleduje jen vzory. Při ručním nasazení zkopírujte v každé složce `config.php.example` do `config.php`. Starší společná konfigurace v kořeni se už nečte.
+
+| Nastavení | Význam |
+| --- | --- |
+| `url` | Vlastní adresa webu včetně protokolu a případného portu, bez cesty |
+| `mobileUrl` | Na desktopu adresa mobilního webu, shodná s jeho `url` |
+| `desktopUrl` | Na mobilu adresa desktopového webu, shodná s jeho `url` |
+| `autoRedirect` | `true` zapne přesměrování z tohoto webu. Hodnota `false` umožní testovat web na libovolném zařízení. |
+| `environment` | `local` povoluje místní HTTP na `127.0.0.1` nebo `localhost`. Pro `production` použijte dvě různé adresy s HTTPS. |
+
+**Na hostingu** nastavte kořen jedné domény na [desktop/](desktop/) a druhé na [mobile/](mobile/). Každou složku lze nahrát samostatně. Kořen repozitáře se nepublikuje. U obou webů směrujte všechny požadavky včetně existujících souborů přes jejich vlastní `index.php`. Apache 2.4 potřebuje `mod_rewrite` a povolený `.htaccess`. Pro PHP nastavte `enable_post_data_reading=0` kvůli předávání nahraných souborů a `display_errors=0`. Webový server musí předávat PHP informaci o HTTPS. [Příklad pro místní Nginx](nginx.config.example) používá stejné porty jako PHP spouštěč, spusťte vždy jen jeden z nich.
+
+**Samostatné spuštění** po přípravě konfigurací funguje i bez společného spouštěče. Následující příkazy spusťte každý v jiném terminálu z kořene projektu.
+
+```sh
+cd desktop
+php -d enable_post_data_reading=0 -d display_errors=0 -S 127.0.0.1:8766 index.php
+```
+
+```sh
+cd mobile
+php -d enable_post_data_reading=0 -d display_errors=0 -S 127.0.0.1:8767 index.php
+```
+
+Obě prostředí komunikují s ostrým QRbus. Při chybě **500** zkontrolujte konfiguraci příslušného webu pomocí `php -l config.php` a porovnejte ji se vzorem. Při chybě **403** zkontrolujte protokol, hostitele, port a původ požadavku. V prohlížeči použijte stejnou adresu jako v konfiguraci.
+
+## Mobilní web
+
+[Otevřít mobilní verzi](http://127.0.0.1:8767/) · [Mobilní API](docs/api.md#mobilní-api)
+
+### První návštěva a mapa
+
+Při první návštěvě se zobrazí upozornění na neoficiální aplikaci. Tlačítko **Pokračovat** uloží volbu do cookie na rok. Stejnou informaci najdete i na desktopu. Odkaz pod tlačítkem vede přímo na oficiální web.
+
+| První návštěva | Nejbližší zastávky | Výběr nástupiště | Odjezdy |
+| --- | --- | --- | --- |
+| ![Upozornění s odkazem na oficiální portál](docs/screenshots/mobile-uvod.png) | ![Mapa Hradce Králové s panelem Co je nablízku](docs/screenshots/mobile-mapa.png) | ![Výběr nástupiště u Adalbertina](docs/screenshots/mobile-nastupiste.png) | ![Odjezdy z Adalbertina v mobilním rozhraní](docs/screenshots/mobile-odjezdy.png) |
+
+V poli nahoře vyhledejte **Adalbertinum**. Po otevření zastávky klepněte na **Všechna nástupiště** a vyberte číslo nástupiště. Odjezdy i polohy vozidel se načítají z živého API. Časy na obrázcích odpovídají okamžiku pořízení snímků.
+
+Při povolené poloze v oblasti MHD nabídne mapa nejbližší zastávky. Pro ukázku jsem v prohlížeči nastavil polohu v centru Hradce Králové. Bez přístupu k poloze se mapa otevře nad městem. Uložená místa najdete v záložce **Oblíbené**.
+
+### Profil, karty a jízdenky na mobilu
+
+| Přihlášení | Profil cestujícího | Karta a měsíční jízdenka |
+| --- | --- | --- |
+| ![Prázdný přihlašovací formulář](docs/screenshots/mobile-login.png) | ![Mobilní profil Jana Nováka](docs/screenshots/mobile-profil.png) | ![Ukázková virtuální karta a měsíční jízdenka pro Hradec Králové](docs/screenshots/mobile-karta.png) |
+
+V dolní liště zvolte **Profil**. Po přihlášení zde najdete osobní údaje, karty a platby. V části **Karty a jízdenky** zkontrolujete kredit, přepnete mezi platnými, neplatnými a všemi jízdenkami nebo otevřete nabídku **Nový lístek**. Dostupné možnosti závisí na typu karty a účtu.
+
+Mobil má vlastní přihlašovací relaci. Při otevření přímého odkazu, například na přihlášení, PHP načte stejnou cestu na mobilním QRbusu a převezme relační cookies. Stránku vykreslí místní frontend. První volání `getGlobalSettings` tak dostane od QRbusu údaje pro danou obrazovku.
+
+### Platba na mobilu
+
+U nákupu jízdenky na kartu i bez účtu se před odesláním objednávky zobrazí upozornění. Po pěti sekundách se odemkne **Zaplatit**. Tlačítko otevře novou kartu prohlížeče a teprve poté aplikace požádá QRbus o platební odkaz. Při zablokování okna nebo volbě **Zpět** se objednávka neodešle. Úhrada z kreditu má vlastní postup.
+
+Po zaplacení nebo zrušení platby vás brána vrátí na oficiální portál. V původní kartě vyberte **Zaplaceno** nebo **Zrušeno**. Obě volby ovlivní jen místní zobrazení. Přijetí platby a platnost jízdenky ověřte v QRbusu. Pokud se brána po odeslání neotevřela, před dalším pokusem zkontrolujte stav objednávky.
+
+| Před odesláním | Návrat z brány | Ruční označení |
+| --- | --- | --- |
+| ![Odpočet nad zamčeným tlačítkem](docs/screenshots/mobile-payment-lock.png) | ![Ruční výběr výsledku platby](docs/screenshots/mobile-payment-result.png) | ![Místní potvrzení volby](docs/screenshots/mobile-payment-marked.png) |
+
+## Desktopový web
+
+[Otevřít desktopovou verzi](http://127.0.0.1:8766/) · [Vyzkoušet dotaz na odjezdy bez účtu](docs/api.md#první-dotaz-bez-účtu)
+
+### Jízdní řády
 
 Mapu můžete vyzkoušet bez účtu. Postup od vyhledání zastávky až po zobrazení trasy na úvodním snímku vypadá takto.
 
@@ -66,9 +114,9 @@ Mapu můžete vyzkoušet bez účtu. Postup od vyhledání zastávky až po zobr
 
 ![Odjezdy ze zastávky Adalbertinum, nástupiště 2, na mapě centra Hradce Králové a v bočním panelu](docs/screenshots/adalbertinum.png)
 
-Poloha vozidel se za běhu obnovuje z QRbus. Pokud po výběru čísla linky přímo z našeptávače zůstane schéma prázdné, otevřete linku přes konkrétní odjezd ze zastávky.
+Poloha vozidel se za běhu obnovuje z QRbus. Linku můžete otevřít také přímo z našeptávače.
 
-## Účet a karta
+### Účet a karta
 
 Ikona uživatele otevře přihlášení. Po přihlášení se v horním panelu zobrazí jméno cestujícího, košík a odhlášení. Mezi mapou a účtem lze přecházet ikonami autobusu a uživatele.
 
@@ -128,18 +176,20 @@ Vraťte se do původní karty prohlížeče a vyberte, jak platba dopadla. Loká
 
 | Součást | Úloha |
 | --- | --- |
-| [index.html](index.html), [js](js/) a [css](css/) | Lokální frontend s mapou OpenLayers, jízdními řády a účtovým modulem Vue. |
-| [server.php](server.php) | Obsluhuje lokální soubory a navigaci, vybírá jazyk a připravuje relaci QRbus. |
-| [proxy.php](proxy.php) | Předává požadavky na pevně nastavený backend `https://dpmhk.qrbus.me` a vrací odpovědi prohlížeči. |
-| [js/checkout.js](js/checkout.js) a [css/checkout.css](css/checkout.css) | Řídí odpočet, samostatné okno brány a ruční dokončení v místní aplikaci. |
+| [Vstup desktopu](desktop/index.php) a [vstup mobilu](mobile/index.php) | Každá aplikace má vlastní adresu a rozpoznává zařízení. |
+| [desktop](desktop/) | Desktopová mapa OpenLayers, jízdní řády a účtový modul Vue |
+| [mobile](mobile/) | Samostatná mobilní aplikace s mapou, vyhledáváním, kartami a profilem |
+| [Desktopový router](desktop/server.php) a [mobilní router](mobile/server.php) | Obsluhují soubory, navigaci a příslušné cesty API. |
+| [Desktopová proxy](desktop/proxy.php) a [mobilní proxy](mobile/proxy.php) | Předávají požadavky na `https://dpmhk.qrbus.me` nebo `https://m.dpmhk.qrbus.me` podle klienta a vracejí odpovědi prohlížeči. |
+| [Platba na desktopu](desktop/js/checkout.js) a [platba na mobilu](mobile/js/checkout.js) | Řídí odpočet, samostatné okno brány a ruční dokončení v místní aplikaci. |
 
-Prohlížeč volá API na stejné lokální adrese jako frontend. PHP tak zprostředkuje komunikaci s QRbus bez potřeby měnit nastavení CORS vzdáleného serveru. Relaci udržuje cookie `SSID` s příznakem `HttpOnly`. Projekt neukládá vlastní kopii účtu. Dopravní data se načítají ze sítě, stejně jako mapové dlaždice.
+Prohlížeč volá API na stejné lokální adrese jako frontend. PHP tak zprostředkuje komunikaci s QRbus bez potřeby měnit nastavení CORS vzdáleného serveru. Desktop používá cookie `SSID`. Mobilní cookies mají lokální předponu `qrm_`, aby se ani na stejném hostiteli nepředávaly druhému backendu. Projekt neukládá vlastní kopii účtu. Dopravní data se načítají ze sítě, stejně jako mapové dlaždice.
 
 V [dokumentaci API](docs/api.md) najdete metody, cesty a parametry pro jízdní řády, účet, karty, tarify a doklady včetně spustitelného příkladu pro odjezdy bez přihlášení.
 
 ## Rozsah a omezení
 
-Označení 1:1 vyjadřuje cíl zachovat vzhled a ovládání desktopového portálu. Projekt vychází z jeho HTML, stylů, grafiky a sestavených skriptů. Na úzkých displejích zůstává otevřený lokální klient. Přesměrování na samostatnou mobilní službu a analytika jsou vypnuté. Oproti originálu přibyl také popsaný postup platby v samostatném okně.
+Označení 1:1 vyjadřuje cíl zachovat vzhled a ovládání obou portálů. Projekt vychází z jejich HTML, stylů, grafiky a sestavených skriptů. Každá verze přesměruje návštěvníka přímo na druhou podle vlastní konfigurace. Obě verze při první návštěvě zobrazují upozornění na neoficiální projekt.
 
 Otevření platebního okna, odpočet a obě ruční volby jsem otestoval se simulovanou odpovědí brány. Celý průběh skutečné platby až po připsání částky jsem neověřil. Dostupnost funkcí závisí na účtu a aktuálním rozhraní provozovatele.
 
@@ -147,6 +197,6 @@ Jde o nezávislý projekt. Dopravní podnik ani provozovatel QRbus jej nevydáv�
 
 ## English summary
 
-An unofficial 1:1 rebuild of the QRbus desktop portal for Hradec Králové’s public transport operator. I built it for educational purposes to explore live transit maps, timetables, passenger accounts and ticket purchases. Run `start.cmd` on Windows, or copy `config.php.example` to `config.php` and use the PHP command [above](#spuštění), then open the [local map](http://127.0.0.1:8766/).
+An unofficial 1:1 rebuild of the QRbus desktop and mobile portals for Hradec Králové’s public transport operator. I built it for educational purposes to explore live transit maps, timetables, passenger accounts and ticket purchases. Run `start.cmd` on Windows or `php start.php` from the repository root. Open either the [desktop](http://127.0.0.1:8766/) or [mobile](http://127.0.0.1:8767/) site. Each runs independently and redirects devices directly to the other site using its own `config.php`.
 
-The PHP proxy connects to the **live QRbus service**. The screenshots use a fictional passenger and a simulated checkout. During normal use, account changes and orders are real. Card payments open in a separate window. The gateway returns to the official portal. Choosing **Paid** in the local tab clears the local cart and displays a check mark. Only QRbus can confirm receipt of payment. Check your account before retrying an uncertain transaction.
+The PHP proxy connects to the **live QRbus service**. The screenshots use a fictional passenger and a simulated checkout. During normal use, account changes and orders are real. On both sites, ticket purchases by bank card have a five-second confirmation delay and open the gateway in a separate tab or window. The gateway returns to the official portal. Choosing **Paid** displays a local acknowledgement and also clears the local cart on desktop. Only QRbus can confirm receipt of payment. Check your account before retrying an uncertain transaction.

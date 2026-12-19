@@ -1,0 +1,4 @@
+# Apache 2.4 with mod_rewrite. Route even existing files through PHP.
+RewriteEngine On
+RewriteRule ^index\.php$ - [END]
+RewriteRule ^ index.php [END]
